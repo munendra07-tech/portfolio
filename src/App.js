@@ -3,16 +3,15 @@ import "./App.css";
 
 /* ---------- Site settings (edit these) ---------- */
 const FORMSPREE_ID = ""; // paste your Formspree form ID here, e.g. "xyzabcde"
-const RESUME_URL = ""; // e.g. "/resume.pdf" once the PDF is in /public
+const RESUME_URL = process.env.PUBLIC_URL + "/B_V_Munendra_Resume.pdf"; // file in /public
 const EMAIL = "munendrabv07@gmail.com";
-const PHONE = "+91 7569666827";
 const LINKEDIN = "https://linkedin.com/in/munendra-b-v-0889b6228";
 const GITHUB = "https://github.com/munendra07-tech";
 
 const SKILLS = [
   { cat: "AI & Agents", items: ["LLM apps", "MCP", "RAG", "Qdrant", "LLM evals", "TensorFlow", "Keras", "scikit-learn", "OpenCV"] },
   { cat: "Backend", items: ["Python", "FastAPI", "REST APIs", "PostgreSQL", "MySQL", "SQL", "Flask", "pytest"] },
-  { cat: "Frontend", items: ["React", "JavaScript", "HTML / CSS"] },
+  { cat: "Web & Mobile", items: ["React", "JavaScript", "HTML / CSS", "Flutter", "Dart"] },
   { cat: "Tooling", items: ["Git & GitHub", "GitHub Actions", "Docker", "Linux", "AWS (EC2, S3)", "Vercel"] },
 ];
 
@@ -21,42 +20,46 @@ const FEATURED = [
     title: "agent-crashtest",
     tag: "Open source · AI reliability",
     link: "https://github.com/munendra07-tech/agent-crashtest",
-    desc: "Crash-tests an AI agent's MCP tool calls. When a tool's response is lost, did the refund happen once, twice, or not at all? A local fake refund tool and a database as ground truth give a PASS/FAIL report for CI.",
+    live: "https://pypi.org/project/agent-crashtest/",
+    liveLabel: "PyPI",
+    desc: "Breaks an AI agent's MCP tool call on purpose and checks the database to see whether the refund happened once, twice or not at all.",
     points: [
-      "Injects a lost-response fault, then counts real refunds from the database instead of trusting the agent's own report",
-      "Ships a self-test with a safe and an unsafe control agent, so the harness itself can be trusted",
-      "Versioned package with CI, releases and Docker images (MIT)",
+      "Four fault scenarios: lost response, cut before the request, cut mid-stream, and an agent killed and restarted",
+      "PASS/FAIL comes from the database rows, not from what the agent says, with JSON and JUnit reports for CI",
+      "Examples for Pydantic AI, LangGraph and the OpenAI Agents SDK",
     ],
-    tech: ["Python", "MCP", "PostgreSQL", "Docker", "GitHub Actions"],
+    tech: ["Python", "MCP", "PostgreSQL", "GitHub Actions", "PyPI"],
   },
   {
     title: "memory-assistant",
-    tag: "LLM · Vector search",
+    tag: "LLM · Retrieval and evaluation",
     link: "https://github.com/munendra07-tech/memory-assistant",
-    desc: "A FastAPI chat service that remembers facts about each user across conversations, stored in Qdrant, plus an evaluation suite that measures how well it remembers.",
+    desc: "Per-user long-term memory for AI assistants, served over a REST API and an MCP server that works with Claude Desktop.",
     points: [
-      "Recalls relevant memories by embedding search before answering, and stores new facts after each message",
-      "Replaces changed facts in place and skips repeats, so memory stays clean",
-      "Every read and write is filtered per user, so memories never leak between users",
+      "LoCoMo evidence recall@5 of 0.486, and 0.655 with an opt-in reranker",
+      "LongMemEval-S session recall_all@10 of 0.938; no cross-user results in 1,536 queries",
+      "231 tests, with CI against a real Qdrant server and the Docker stack",
     ],
-    tech: ["Python", "FastAPI", "Qdrant", "RAG", "Evals"],
+    tech: ["Python", "FastAPI", "Qdrant", "MCP", "Docker"],
   },
   {
-    title: "Dalal Street Pro",
-    tag: "Full stack · Finance",
-    link: "https://github.com/munendra07-tech/dalal-street-pro",
-    live: "https://dalal-street-pro.vercel.app",
-    desc: "Portfolio tracker for the Indian stock market with live P&L, a BUY/SELL trade engine, SIP planning, a screener and automatic tax classification.",
+    title: "GarbhMitra",
+    tag: "Mobile · Privacy first",
+    link: "https://github.com/munendra07-tech/garbhmitra-app",
+    live: "https://garbhmitra-portal.vercel.app",
+    liveLabel: "Website",
+    desc: "A free, offline pregnancy companion for women in India. Showcase build: not released, and health content is awaiting clinical review.",
     points: [
-      "Live portfolio P&L computed in a SQL view, with day-gain tracking",
-      "Trade engine for CNC, MIS and NRML orders with automatic STT and brokerage",
-      "Screener, dividend calendar, IPO tracker and a NIFTY 50 benchmark comparison",
+      "Reminders, doctor summary, emergency card and 94 familiar Indian foods",
+      "English, Telugu and Hindi, with translations pending native review",
+      "No account and no internet permission in release builds; data encrypted with AES-256-GCM",
     ],
-    tech: ["FastAPI", "MySQL", "React", "JWT"],
+    tech: ["Flutter", "Dart", "Android"],
   },
 ];
 
 const EARLIER = [
+  { title: "Dalal Street Pro", desc: "Indian stock portfolio tracker with live P&L, trade engine, SIP planner, screener and tax classification.", tech: ["FastAPI", "MySQL", "React"], link: "https://github.com/munendra07-tech/dalal-street-pro" },
   { title: "Federated Fraud Detection", desc: "Privacy-preserving fraud detection trained across institutions without sharing raw data. FedProx beat FedAvg by 4% F1 on non-IID data.", tech: ["Flower", "FATE", "Differential Privacy"] },
   { title: "Brain Stroke Detection", desc: "CNN classifier with transfer learning on imbalanced clinical images, reaching 93% accuracy and served as a Flask REST API.", tech: ["TensorFlow", "Keras", "OpenCV", "Flask"] },
 ];
@@ -155,7 +158,7 @@ export default function App() {
             <div>
               <span className="badge"><i /> Open to full-time roles · Hyderabad, India</span>
               <h1>Hi, I'm <span className="grad">B V Munendra</span></h1>
-              <p className="role">AI &amp; Backend Engineer</p>
+              <p className="role">AI Engineer</p>
               <p className="lead">
                 I build reliable AI systems: testing how agents fail, giving assistants measurable long-term memory, and shipping everything with tests, CI and clear documentation.
               </p>
@@ -231,13 +234,13 @@ export default function App() {
                     <div className="chips">{p.tech.map((t) => <span key={t}>{t}</span>)}</div>
                     <div className="proj-links">
                       <a href={p.link} target="_blank" rel="noreferrer">GitHub ↗</a>
-                      {p.live && <a href={p.live} target="_blank" rel="noreferrer">Live demo ↗</a>}
+                      {p.live && <a href={p.live} target="_blank" rel="noreferrer">{p.liveLabel || "Live demo"} ↗</a>}
                     </div>
                   </article>
                 </Reveal>
               ))}
             </div>
-            <h3 className="sub-h">Earlier work</h3>
+            <h3 className="sub-h">More work</h3>
             <div className="earlier">
               {EARLIER.map((p, i) => (
                 <Reveal key={p.title} delay={i * 0.08}>
@@ -245,6 +248,7 @@ export default function App() {
                     <h3>{p.title}</h3>
                     <p className="muted-p">{p.desc}</p>
                     <div className="chips">{p.tech.map((t) => <span key={t}>{t}</span>)}</div>
+                    {p.link && <div className="proj-links"><a href={p.link} target="_blank" rel="noreferrer">GitHub ↗</a></div>}
                   </div>
                 </Reveal>
               ))}
@@ -260,7 +264,6 @@ export default function App() {
                 <p className="body">I'm open to AI engineer, ML engineer, backend and data roles. Send a message or reach me directly.</p>
                 <ul className="contact-list">
                   <li><span>Email</span><a href={`mailto:${EMAIL}`}>{EMAIL}</a></li>
-                  <li><span>Phone</span><a href={`tel:${PHONE.replace(/\s/g, "")}`}>{PHONE}</a></li>
                   <li><span>LinkedIn</span><a href={LINKEDIN} target="_blank" rel="noreferrer">munendra-b-v</a></li>
                   <li><span>GitHub</span><a href={GITHUB} target="_blank" rel="noreferrer">munendra07-tech</a></li>
                 </ul>

@@ -158,7 +158,7 @@ export default function App() {
             <div>
               <span className="badge"><i /> Open to full-time roles · Hyderabad, India</span>
               <h1>Hi, I'm <span className="grad">B V Munendra</span></h1>
-              <p className="role">AI Engineer</p>
+              <p className="role">Python &amp; AI Developer</p>
               <p className="lead">
                 I build reliable AI systems: testing how agents fail, giving assistants measurable long-term memory, and shipping everything with tests, CI and clear documentation.
               </p>
@@ -261,7 +261,7 @@ export default function App() {
             <Reveal><SectionHead kicker="04 · Contact" title="Let's talk" /></Reveal>
             <div className="contact-grid">
               <Reveal>
-                <p className="body">I'm open to AI engineer, ML engineer, backend and data roles. Send a message or reach me directly.</p>
+                <p className="body">I'm a fresher looking for an entry-level role in AI/ML, backend or data work. Send a message or reach me directly.</p>
                 <ul className="contact-list">
                   <li><span>Email</span><a href={`mailto:${EMAIL}`}>{EMAIL}</a></li>
                   <li><span>LinkedIn</span><a href={LINKEDIN} target="_blank" rel="noreferrer">munendra-b-v</a></li>

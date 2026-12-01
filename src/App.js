@@ -2,7 +2,7 @@ import { useState, useEffect, useRef } from "react";
 import "./App.css";
 
 /* ---------- Site settings (edit these) ---------- */
-const FORMSPREE_ID = ""; // paste your Formspree form ID here, e.g. "xyzabcde"
+const FORMSPREE_ID = "xppdvpov"; // Formspree form ID (public, safe to commit)
 const RESUME_URL = process.env.PUBLIC_URL + "/B_V_Munendra_Resume.pdf"; // file in /public
 const EMAIL = "munendrabv07@gmail.com";
 const LINKEDIN = "https://linkedin.com/in/munendra-b-v-0889b6228";

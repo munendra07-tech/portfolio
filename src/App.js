@@ -6,6 +6,7 @@ const FORMSPREE_ID = "xppdvpov"; // Formspree form ID (public, safe to commit)
 const RESUME_URL = process.env.PUBLIC_URL + "/B_V_Munendra_Resume.pdf"; // file in /public
 const EMAIL = "munendrabv07@gmail.com";
 const LINKEDIN = "https://linkedin.com/in/munendra-b-v-0889b6228";
+const X_URL = "https://x.com/MunendraRavi1";
 const GITHUB = "https://github.com/munendra07-tech";
 
 const SKILLS = [
@@ -170,6 +171,7 @@ export default function App() {
               <div className="socials">
                 <a href={GITHUB} target="_blank" rel="noreferrer">GitHub</a>
                 <a href={LINKEDIN} target="_blank" rel="noreferrer">LinkedIn</a>
+                <a href={X_URL} target="_blank" rel="noreferrer">X</a>
                 <a href={`mailto:${EMAIL}`}>Email</a>
               </div>
             </div>
@@ -265,6 +267,7 @@ export default function App() {
                 <ul className="contact-list">
                   <li><span>Email</span><a href={`mailto:${EMAIL}`}>{EMAIL}</a></li>
                   <li><span>LinkedIn</span><a href={LINKEDIN} target="_blank" rel="noreferrer">munendra-b-v</a></li>
+                  <li><span>X</span><a href={X_URL} target="_blank" rel="noreferrer">@MunendraRavi1</a></li>
                   <li><span>GitHub</span><a href={GITHUB} target="_blank" rel="noreferrer">munendra07-tech</a></li>
                 </ul>
               </Reveal>

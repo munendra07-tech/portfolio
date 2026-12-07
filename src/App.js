@@ -49,6 +49,8 @@ const FEATURED = [
     link: "https://github.com/munendra07-tech/garbhmitra-app",
     live: "https://garbhmitra-portal.vercel.app",
     liveLabel: "Website",
+    live2: "https://munendra07-tech.github.io/garbhmitra-app/portal-demo/",
+    live2Label: "Portal demo",
     desc: "A free, offline pregnancy companion for women in India. Showcase build: not released, and health content is awaiting clinical review.",
     points: [
       "Reminders, doctor summary, emergency card and 94 familiar Indian foods",
@@ -236,6 +238,7 @@ export default function App() {
                     <div className="proj-links">
                       <a href={p.link} target="_blank" rel="noreferrer">GitHub ↗</a>
                       {p.live && <a href={p.live} target="_blank" rel="noreferrer">{p.liveLabel || "Live demo"} ↗</a>}
+                      {p.live2 && <a href={p.live2} target="_blank" rel="noreferrer">{p.live2Label} ↗</a>}
                     </div>
                   </article>
                 </Reveal>

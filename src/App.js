@@ -60,7 +60,6 @@ const FEATURED = [
 ];
 
 const EARLIER = [
-  { title: "Dalal Street Pro", desc: "Indian stock portfolio tracker with live P&L, trade engine, SIP planner, screener and tax classification.", tech: ["FastAPI", "MySQL", "React"], link: "https://github.com/munendra07-tech/dalal-street-pro" },
   { title: "Federated Fraud Detection", desc: "Privacy-preserving fraud detection trained across institutions without sharing raw data. FedProx beat FedAvg by 4% F1 on non-IID data.", tech: ["Flower", "FATE", "Differential Privacy"] },
   { title: "Brain Stroke Detection", desc: "CNN classifier with transfer learning on imbalanced clinical images, reaching 93% accuracy and served as a Flask REST API.", tech: ["TensorFlow", "Keras", "OpenCV", "Flask"] },
 ];

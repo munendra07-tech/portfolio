@@ -18,6 +18,19 @@ const SKILLS = [
 
 const FEATURED = [
   {
+    title: "Dalal Street Pro",
+    tag: "Full stack · Indian markets",
+    link: "https://github.com/munendra07-tech/dalal-street-pro",
+    live: "https://dalal-street-pro.vercel.app",
+    desc: "Paper-trading portfolio tracker for Indian stocks: real NSE charges, SIPs, XIRR vs NIFTY, FIFO capital-gains tax.",
+    points: [
+      "Trades fill at market prices with full NSE charges (STT, stamp duty, GST...), in locked database transactions",
+      "Automatic SIPs with catch-up, XIRR benchmarked against the NIFTY 50, and a FIFO STCG/LTCG tax report per financial year",
+      "Secure cookie sessions with refresh rotation, CSRF and lockout; 180 automated tests in CI",
+    ],
+    tech: ["FastAPI", "PostgreSQL", "React", "Docker", "GitHub Actions"],
+  },
+  {
     title: "agent-crashtest",
     tag: "Open source · AI reliability",
     link: "https://github.com/munendra07-tech/agent-crashtest",
@@ -42,22 +55,6 @@ const FEATURED = [
       "231 tests, with CI against a real Qdrant server and the Docker stack",
     ],
     tech: ["Python", "FastAPI", "Qdrant", "MCP", "Docker"],
-  },
-  {
-    title: "GarbhMitra",
-    tag: "Mobile · Privacy first",
-    link: "https://github.com/munendra07-tech/garbhmitra-app",
-    live: "https://garbhmitra-portal.vercel.app",
-    liveLabel: "Website",
-    live2: "https://munendra07-tech.github.io/garbhmitra-app/portal-demo/",
-    live2Label: "Portal demo",
-    desc: "A free, offline pregnancy companion for women in India. Showcase build: not released, and health content is awaiting clinical review.",
-    points: [
-      "Reminders, doctor summary, emergency card and 94 familiar Indian foods",
-      "English, Telugu and Hindi, with translations pending native review",
-      "No account and no internet permission in release builds; data encrypted with AES-256-GCM",
-    ],
-    tech: ["Flutter", "Dart", "Android"],
   },
 ];
 

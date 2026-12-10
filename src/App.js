@@ -59,8 +59,8 @@ const FEATURED = [
 ];
 
 const EARLIER = [
-  { title: "Federated Fraud Detection", desc: "Privacy-preserving fraud detection trained across institutions without sharing raw data. FedProx beat FedAvg by 4% F1 on non-IID data.", tech: ["Flower", "FATE", "Differential Privacy"] },
-  { title: "Brain Stroke Detection", desc: "CNN classifier with transfer learning on imbalanced clinical images, reaching 93% accuracy and served as a Flask REST API.", tech: ["TensorFlow", "Keras", "OpenCV", "Flask"] },
+  { title: "Federated Fraud Detection", desc: "Privacy-preserving fraud detection trained across institutions without sharing raw data. Compared FedProx with FedAvg on non-IID data.", tech: ["Flower", "FATE", "Differential Privacy"] },
+  { title: "Brain Stroke Detection", desc: "CNN classifier with transfer learning on imbalanced clinical images, served as a Flask REST API.", tech: ["TensorFlow", "Keras", "OpenCV", "Flask"] },
 ];
 
 const NAV = [["about", "About"], ["skills", "Skills"], ["projects", "Projects"], ["contact", "Contact"]];

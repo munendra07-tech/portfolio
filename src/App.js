@@ -12,7 +12,7 @@ const GITHUB = "https://github.com/munendra07-tech";
 const SKILLS = [
   { cat: "AI & Agents", items: ["LLM apps", "MCP", "RAG", "Qdrant", "LLM evals", "TensorFlow", "Keras", "scikit-learn", "OpenCV"] },
   { cat: "Backend", items: ["Python", "FastAPI", "REST APIs", "PostgreSQL", "MySQL", "SQL", "Flask", "pytest"] },
-  { cat: "Web & Mobile", items: ["React", "JavaScript", "HTML / CSS", "Flutter", "Dart"] },
+  { cat: "Web & Mobile", items: ["React", "TypeScript", "JavaScript", "HTML / CSS", "Flutter", "Dart"] },
   { cat: "Tooling", items: ["Git & GitHub", "GitHub Actions", "Docker", "Linux", "AWS (EC2, S3)", "Vercel"] },
 ];
 
@@ -26,7 +26,7 @@ const FEATURED = [
     points: [
       "Trades fill at market prices with full NSE charges (STT, stamp duty, GST...), in locked database transactions",
       "Automatic SIPs with catch-up, XIRR benchmarked against the NIFTY 50, and a FIFO STCG/LTCG tax report per financial year",
-      "Secure cookie sessions with refresh rotation, CSRF and lockout; 180 automated tests in CI",
+      "Secure cookie sessions with refresh rotation, CSRF and lockout; backend tests and Playwright browser tests run in CI",
     ],
     tech: ["FastAPI", "PostgreSQL", "React", "Docker", "GitHub Actions"],
   },
@@ -50,9 +50,9 @@ const FEATURED = [
     link: "https://github.com/munendra07-tech/memory-assistant",
     desc: "Per-user long-term memory for AI assistants, served over a REST API and an MCP server that works with Claude Desktop.",
     points: [
-      "LoCoMo evidence recall@5 of 0.486, and 0.655 with an opt-in reranker",
+      "LoCoMo evidence recall@5 of 0.561 with hybrid search (offline baseline 0.233)",
       "LongMemEval-S session recall_all@10 of 0.938; no cross-user results in 1,536 queries",
-      "231 tests, with CI against a real Qdrant server and the Docker stack",
+      "364 tests, with CI against a real Qdrant server and the Docker stack",
     ],
     tech: ["Python", "FastAPI", "Qdrant", "MCP", "Docker"],
   },
@@ -63,7 +63,7 @@ const EARLIER = [
   { title: "Brain Stroke Detection", desc: "CNN classifier with transfer learning on imbalanced clinical images, served as a Flask REST API.", tech: ["TensorFlow", "Keras", "OpenCV", "Flask"] },
 ];
 
-const NAV = [["about", "About"], ["skills", "Skills"], ["projects", "Projects"], ["contact", "Contact"]];
+const NAV = [["about", "About"], ["experience", "Experience"], ["skills", "Skills"], ["projects", "Projects"], ["contact", "Contact"]];
 
 function Reveal({ children, delay = 0 }) {
   const ref = useRef(null);
@@ -204,9 +204,25 @@ export default function App() {
           </div>
         </section>
 
+        <section id="experience" className="section">
+          <div className="container">
+            <Reveal><SectionHead kicker="02 · Experience" title="Where I'm working now" /></Reveal>
+            <Reveal>
+              <div className="card">
+                <span className="kicker">Dec 2026 – Present</span>
+                <h3>Engineering Intern · Early-stage startup (pre-launch)</h3>
+                <ul>
+                  <li>Build agentic AI features for the company's unreleased product (Python, FastAPI).</li>
+                  <li>Contribute full-stack code across the product with React, TypeScript, FastAPI and Flutter.</li>
+                </ul>
+              </div>
+            </Reveal>
+          </div>
+        </section>
+
         <section id="skills" className="section alt">
           <div className="container">
-            <Reveal><SectionHead kicker="02 · Skills" title="Tools I work with" /></Reveal>
+            <Reveal><SectionHead kicker="03 · Skills" title="Tools I work with" /></Reveal>
             <div className="skills-grid">
               {SKILLS.map((s, i) => (
                 <Reveal key={s.cat} delay={i * 0.07}>
@@ -222,7 +238,7 @@ export default function App() {
 
         <section id="projects" className="section">
           <div className="container">
-            <Reveal><SectionHead kicker="03 · Projects" title="Things I've built" /></Reveal>
+            <Reveal><SectionHead kicker="04 · Projects" title="Things I've built" /></Reveal>
             <div className="featured">
               {FEATURED.map((p, i) => (
                 <Reveal key={p.title} delay={i * 0.08}>
@@ -259,7 +275,7 @@ export default function App() {
 
         <section id="contact" className="section alt">
           <div className="container">
-            <Reveal><SectionHead kicker="04 · Contact" title="Let's talk" /></Reveal>
+            <Reveal><SectionHead kicker="05 · Contact" title="Let's talk" /></Reveal>
             <div className="contact-grid">
               <Reveal>
                 <p className="body">I'm a fresher looking for an entry-level role in AI/ML, backend or data work. Send a message or reach me directly.</p>

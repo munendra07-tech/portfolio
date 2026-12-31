@@ -10,10 +10,10 @@ const X_URL = "https://x.com/MunendraRavi1";
 const GITHUB = "https://github.com/munendra07-tech";
 
 const SKILLS = [
-  { cat: "AI & Agents", items: ["LLM apps", "MCP", "RAG", "Qdrant", "LLM evals", "TensorFlow", "Keras", "scikit-learn", "OpenCV"] },
-  { cat: "Backend", items: ["Python", "FastAPI", "REST APIs", "PostgreSQL", "MySQL", "SQL", "Flask", "pytest"] },
-  { cat: "Web & Mobile", items: ["React", "TypeScript", "JavaScript", "HTML / CSS", "Flutter", "Dart"] },
-  { cat: "Tooling", items: ["Git & GitHub", "GitHub Actions", "Docker", "Linux", "AWS (EC2, S3)", "Vercel"] },
+  { cat: "AI & Agents", items: ["LLM agents", "MCP", "RAG", "Qdrant", "LLM evals"] },
+  { cat: "Backend", items: ["Python", "FastAPI", "REST APIs", "PostgreSQL", "SQL", "pytest"] },
+  { cat: "Web & Mobile", items: ["React", "TypeScript", "JavaScript", "Flutter"] },
+  { cat: "Tooling", items: ["Git & GitHub", "GitHub Actions", "Docker", "Playwright"] },
 ];
 
 const FEATURED = [
